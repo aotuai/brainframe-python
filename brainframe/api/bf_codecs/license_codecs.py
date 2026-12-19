@@ -31,6 +31,18 @@ class LicenseTerms(Codec):
     perpetual.
     """
 
+    talkdown_app_streams: Optional[int] = None
+    """The number of streams that the Talkdown.ai App may react on, or None
+    when the license does not state it (no limit)."""
+
+    voice_streams: Optional[int] = None
+    """The number of streams that Voice Talkdown may play audio on, or None
+    when the license does not state it (no limit)."""
+
+    plan: Optional[str] = None
+    """The plan of the license (developer_free, commercial_free, perpetual or
+    monthly), or None for a license that does not state one."""
+
     def to_dict(self) -> dict:
         d = dict(self.__dict__)
         if self.expiration_date is not None:
@@ -50,6 +62,9 @@ class LicenseTerms(Codec):
             max_streams=d["max_streams"],
             journal_max_allowed_age=d["journal_max_allowed_age"],
             expiration_date=expiration_date,
+            talkdown_app_streams=d.get("talkdown_app_streams"),
+            voice_streams=d.get("voice_streams"),
+            plan=d.get("plan"),
         )
         return terms
 
@@ -67,6 +82,9 @@ class LicenseInfo(Codec):
         """A license was provided, but it has expired"""
         MISSING = "missing"
         """No license was provided"""
+        GRACE = "grace"
+        """The license could not be validated in time, and the grace period before it stops is running. Features stay
+        enabled, like VALID."""
 
     state: State
     """The licensing state of the server."""
