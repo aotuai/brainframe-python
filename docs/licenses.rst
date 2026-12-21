@@ -12,8 +12,13 @@ API Methods
 
 .. automethod:: brainframe.api.BrainFrameAPI.set_license_key
 
+.. automethod:: brainframe.api.BrainFrameAPI.get_notices
+
 Data Structures
 ---------------
 
 .. automodule:: brainframe.api.bf_codecs.license_codecs
+   :members:
+
+.. automodule:: brainframe.api.bf_codecs.notice_codecs
    :members:

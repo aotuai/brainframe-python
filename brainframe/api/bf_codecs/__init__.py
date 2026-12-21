@@ -22,6 +22,7 @@ from .license_codecs import (
     LicenseInfo,
     DATE_FORMAT,
 )
+from .notice_codecs import Notice
 from .cloud_codecs import CloudTokens, CloudUserInfo
 from .oauth2_codecs import OAuth2Info
 from .sorting import SortOptions, Ordering

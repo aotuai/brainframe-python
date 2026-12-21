@@ -12,6 +12,7 @@ from .encodings import EncodingStubMixIn
 from .premises import PremisesStubMixin
 from .users import UserStubMixin
 from .licenses import LicenseStubMixIn
+from .notices import NoticeStubMixIn
 from .cloud_tokens import CloudTokensStubMixin
 from .cloud_users import CloudUsersStubMixIn
 from .oauth2 import OAuth2StubMixIn
