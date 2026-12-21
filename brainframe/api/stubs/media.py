@@ -59,10 +59,11 @@ class MediaStubMixIn(BaseStub):
         client shows in its JPEG Static Picture mode.
 
         :param stream_id: The ID of the stream
-        :param timestamp: The timestamp of the frame that was analyzed (as in
-            an alert or a detection), which the server keeps for about 15
-            seconds. With 0, or when the server no longer has that frame, the
-            latest frame of the stream that is being analyzed is given.
+        :param timestamp: 0 (the default) gives the latest frame of a stream
+            that is being analyzed. The server caches analyzed frames for
+            about 15 seconds under their exact timestamp, so another value
+            only finds a frame when it matches that timestamp exactly (a whole
+            number); otherwise the latest frame is given.
         :param timeout: The timeout to use for this request
         :return: The JPEG picture
         :raises UnknownError: The server has no frame of this stream (it is not
