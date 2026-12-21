@@ -6,7 +6,11 @@ from .condition_codecs import (
     ZoneAlarmRateCondition,
     IntersectionPointType,
 )
-from .config_codecs import StreamConfiguration
+from .config_codecs import (
+    StreamConfiguration,
+    VideoTrack,
+    ExtendedStreamConfiguration,
+)
 from .identity_codecs import Identity, Encoding
 from .detection_codecs import Attribute, Detection
 from .zone_codecs import Zone, ZoneStatus

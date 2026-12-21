@@ -18,6 +18,7 @@ tested heavily internally before release.
 
    api_class
    streams
+   media
    zones
    alarms
    analysis_results

@@ -23,6 +23,7 @@ class BrainFrameAPI(stubs.AlertStubMixin,
                     stubs.UserStubMixin,
                     stubs.LicenseStubMixIn,
                     stubs.NoticeStubMixIn,
+                    stubs.MediaStubMixIn,
                     stubs.CloudTokensStubMixin,
                     stubs.CloudUsersStubMixIn,
                     stubs.OAuth2StubMixIn):

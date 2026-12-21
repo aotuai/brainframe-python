@@ -416,7 +416,7 @@ def _make_api_error(resp: requests.Response = None,
                 resp_content = json.loads(resp.content)
                 kind = resp_content["title"]
                 description = resp_content["description"]
-            except ValueError:
+            except (ValueError, KeyError, TypeError):
                 # The content of the error was not in the proper format. This
                 # might happen if some part of our request handling pipeline
                 # failed that doesn't know about our error handling format. Not
