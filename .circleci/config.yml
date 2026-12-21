@@ -15,7 +15,10 @@ workflows:
 jobs:
   upload_to_pypi:
     docker:
-      - image: circleci/python:3.6
+      # The package still supports Python 3.6 (python = "^3.6" in pyproject.toml), but it is
+      # built with a current Poetry: the old Poetry that runs on 3.6 makes metadata that PyPI
+      # now answers with 400 Bad Request
+      - image: cimg/python:3.12
     environment:
       POETRY_HTTP_BASIC_PYPI_USERNAME: __token__
 
