@@ -20,10 +20,11 @@ class Zone(Codec):
     stream_id: int
     """The ID of the stream this zone is in"""
 
-    coords: List[List[int]]
+    coords: Optional[List[List[int]]]
     """Coordinates that define the region the zone occupies. It is a list
     of lists which are two elements in size. The coordinates are in pixels
-    where the top left of the frame is [0, 0].
+    where the top left of the frame is [0, 0]. For the full-frame zone
+    (``Screen``), this is ``None``.
     
     Example: [[0, 0], [10, 10], [100, 500], [0, 500]]
     """
